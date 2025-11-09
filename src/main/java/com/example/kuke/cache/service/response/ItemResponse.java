@@ -1,0 +1,12 @@
+package com.example.kuke.cache.service.response;
+
+import com.example.kuke.cache.model.Item;
+
+public record ItemResponse(
+        Long itemId, String data
+) {
+    public static ItemResponse from(Item item) {
+        return new ItemResponse(item.getItemId(), item.getData());
+    }
+}
+

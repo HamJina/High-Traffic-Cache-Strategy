@@ -1,0 +1,24 @@
+package com.example.kuke.cache.service;
+
+
+import com.example.kuke.cache.common.cache.CacheStrategy;
+import com.example.kuke.cache.model.ItemCreateRequest;
+import com.example.kuke.cache.model.ItemUpdateRequest;
+import com.example.kuke.cache.service.response.ItemPageResponse;
+import com.example.kuke.cache.service.response.ItemResponse;
+
+public interface ItemCacheService {
+    ItemResponse read(Long itemId);
+
+    ItemPageResponse readAll(Long page, Long pageSize);
+
+    ItemPageResponse readAllInfiniteScroll(Long lastItemId, Long pageSize);
+
+    ItemResponse create(ItemCreateRequest request);
+
+    ItemResponse update(Long itemId, ItemUpdateRequest request);
+
+    void delete(Long itemId);
+
+    boolean supports(CacheStrategy cacheStrategy);
+}
